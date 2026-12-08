@@ -331,7 +331,8 @@ static int run_main(std::string& error, int argc, char** argv)
         }
         std::cerr << "prompt = " << request.prompt << "\noutput-path = " << request.output_image
                   << "\nmodel = " << model << "\nseed = " << request.seed << "\ngpu-id = " << gpu_id
-                  << "\nbatch = " << request.batch << "\nrough-mode = " << config.rough_mode << "\n";
+                  << "\nbatch = " << request.batch << "\nrough-mode = " << config.rough_mode
+                  << "\nreference-short-edge = " << request.vision_short_edge << "\n";
         GenerateTimings timings;
         std::string model_error;
         H3ImagePipeline pipeline;
