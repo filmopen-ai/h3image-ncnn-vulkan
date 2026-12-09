@@ -229,6 +229,8 @@ The exact Vulkan path keeps static text conditioning and the FP32 PDD sample on 
 
 ### Reference size
 
+This fork (`filmopen-ai/h3image-ncnn-vulkan`, branch `reference-short-edge`) carries upstream `nihui/h3image-ncnn-vulkan` `305aa9e` plus one patch, this option; its release `20261209` was built from `dda8ae3`, which is upstream `305aa9e` plus the patch's code. Since the exact feature cache's build key hashes the engine's own sources (`src/CMakeLists.txt:90-95`), a build of this branch recomputes the cached text and reference features once, at its first render.
+
 `--reference-short-edge N` sets how references are read: the VAE's short-side minimum (a reference with a shorter side is enlarged to it, one up to the unchanged maximum of 2048 is kept, and one above 2048 is still reduced to it) and the vision encoder's short side (every reference is resized to it); both are 1024 by default. Without the option the preprocessing is unchanged; stderr echoes the value (`reference-short-edge = 1024`) with the other parameters. A reference whose short side is `N` is then read at its own size by both instead of being enlarged to 1024, which gives the transformer fewer reference rows per step: an 832×480 reference read at `--reference-short-edge 480` is 390 rows instead of 1,760. That keeps each GPU dispatch shorter, which matters on GPUs where the driver resets a queue after a 2-second watchdog (Windows' default TdrDelay). The pipeline accepts 64–2048 in steps of 32 (the VAE's minimum, the vision encoder's 16-pixel patches in even grids, and the transformer's even latent grid); the `reference n:` and `workload:` lines on stderr show the sizes in use.
 
 ```shell
